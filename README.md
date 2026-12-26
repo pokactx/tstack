@@ -1,5 +1,8 @@
 # tstack
 
+pokactx's fork of [t3dotgg/tstack](https://github.com/t3dotgg/tstack), adjusted
+for Claude Code with the Codex CLI and without T3 Code.
+
 The agent skills I use every day, cleaned up so anyone can use them. They work
 in Claude Code and Codex. Some use [T3 Code](https://github.com/pingdotgg/t3code)
 features when they are available and fall back to native tools when they are
@@ -22,26 +25,45 @@ not.
 
 Some skills call others. Install the ones they need too:
 
-- `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.
-- `full-stop` uses `full-send`.
+- `full-send` and `full-stop` use `babysit-pr`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
-- `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
+- `file-pr` uses `babysit-pr` and `leaving-pr-comments`.
+- `catch-up` uses `modernize` and `leaving-pr-comments`.
+- `babysit-pr` and `modernize` use `leaving-pr-comments`.
+- `council` uses `sol-loop` for its Codex command.
 
 ## Install
 
 ```bash
-git clone https://github.com/t3dotgg/tstack
-cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
-cp -R tstack/skills/* ~/.codex/skills/    # Codex
+git clone https://github.com/pokactx/tstack ~/projects/tstack
+cd ~/projects/tstack
+for s in skills/*/; do
+  s=$(basename "$s")
+  [ "$s" = full-send ] || ln -s "$PWD/skills/$s" ~/.claude/skills/
+done
 ```
+
+The links make `git pull` update the installed skills. `full-send` is left out
+because it merges without asking. To install it, link it the same way.
+
+## Update from upstream
+
+```bash
+git remote add upstream https://github.com/t3dotgg/tstack   # once
+git fetch upstream
+git switch -c sync-upstream origin/main
+git merge upstream/main
+```
+
+Then push the branch and open a PR with `--repo pokactx/tstack`. Without it, `gh`
+may target the original repository.
 
 ## Requirements
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `python3` for `babysit-pr`'s `pr-wait` script.
-- `council` and `sol-loop` need subagents on other providers' models. T3 Code
-  does this with `delegate_task`. Otherwise you need a harness that can run
-  those models.
+- A logged-in [Codex CLI](https://github.com/openai/codex) for `sol-loop` and
+  `council`. T3 Code uses `delegate_task` instead.
 
 ## Make them yours
 

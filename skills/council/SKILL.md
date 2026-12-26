@@ -12,6 +12,10 @@ Run three read-only delegates in parallel (one flagship model from each of
 three different providers at high reasoning effort, such as Claude Opus, GPT
 Sol, and Gemini Pro, or whichever models the user names).
 
+Outside T3 Code, run Claude as a native subagent and GPT Sol through
+`codex exec --sandbox read-only` (see `sol-loop`). If no third provider is
+available, run the council with two and say so in the report.
+
 For code reviews or `council N`, ask each delegate for a score out of 10. Tell
 them to flag low-value or redundant tests and not deduct points for missing
 permanent tests on narrow fixes or UI polish when proof is provided.

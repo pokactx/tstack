@@ -13,7 +13,7 @@ not.
 | Skill | Say | What it does |
 |---|---|---|
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
-| `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
+| `full-stop` | "full stop" | Proves and reviews a change, files the PR, and babysits it until it is ready for you to merge. Never merges. |
 | `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
@@ -25,7 +25,8 @@ not.
 
 Some skills call others. Install the ones they need too:
 
-- `full-send` and `full-stop` use `babysit-pr`.
+- `full-send` and `full-stop` use `babysit-pr`. `full-stop` also runs the
+  built-in `/code-review`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
 - `file-pr` uses `babysit-pr` and `leaving-pr-comments`.
 - `catch-up` uses `modernize` and `leaving-pr-comments`.
@@ -46,6 +47,12 @@ done
 The links make `git pull` update the installed skills. Three skills are left
 out: `full-send` merges without asking, and `sol-loop` and `council` need models
 from other providers. For reviews, use Claude Code's built-in `/code-review`.
+
+## Review rules
+
+These skills hold the workflow. Put what a review should flag or skip in a
+`REVIEW.md` at the root of each project. `/code-review` reads the copy on the
+remote default branch, so a change takes effect after it is merged and fetched.
 
 ## Update from upstream
 

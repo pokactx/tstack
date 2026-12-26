@@ -13,8 +13,13 @@ Never write your own polling or `sleep` loop. Use one watcher per PR:
   `watch_pull_request` and end your turn. Call `unwatch_pull_request` before
   handing off, blocking, or asking the user a question.
 - **Outside T3 Code:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
-  from this skill's directory (exit 0 = ready/merged, 1 = needs action, 2 = bad
-  input).
+  from this skill's directory (exit 0 = condition met or merged, 1 = needs
+  action, 2 = bad input). Run it in the background so its exit wakes you.
+  - Use `--until ready` only if Greptile or Macroscope reviews this repo.
+    Otherwise use `--until green`, because `ready` never finishes without them.
+    `green` ignores review threads, so check those yourself when it exits.
+  - If the repo has no CI checks, do not run it: neither condition can be met.
+    Report that there is no CI and rely on local checks.
 
 If a wake needs no action, end your turn silently (never post "still waiting").
 If watching fails on GitHub rate limits, check

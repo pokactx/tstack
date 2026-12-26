@@ -14,19 +14,8 @@ immediately.
 ## Reviewer
 
 Use OpenAI's latest GPT Sol model (via `delegate_task` with `role: "review"` in
-T3 Code, or the Codex CLI outside T3), unless the user names another model. One
-reviewer at a time; it must not start subagents.
-
-With the Codex CLI, write the brief to a temp file and run this in the
-background:
-
-```bash
-codex exec --sandbox read-only --cd <abs repo path> -o <reply file> - < <brief file>
-```
-
-Add `-m <model>` if the Codex default is not a Sol model. Take the model name
-for the report from the Codex output. If Codex is missing or not logged in, stop
-and tell the user; do not substitute a Claude review.
+T3 Code, or a native Sol subagent outside T3), unless the user names another
+model. One reviewer at a time; it must not start subagents.
 
 ## Budget
 

@@ -1,7 +1,7 @@
 # tstack
 
 pokactx's fork of [t3dotgg/tstack](https://github.com/t3dotgg/tstack), adjusted
-for Claude Code with the Codex CLI and without T3 Code.
+for use in Claude Code alone, without T3 Code or Codex.
 
 The agent skills I use every day, cleaned up so anyone can use them. They work
 in Claude Code and Codex. Some use [T3 Code](https://github.com/pingdotgg/t3code)
@@ -30,7 +30,6 @@ Some skills call others. Install the ones they need too:
 - `file-pr` uses `babysit-pr` and `leaving-pr-comments`.
 - `catch-up` uses `modernize` and `leaving-pr-comments`.
 - `babysit-pr` and `modernize` use `leaving-pr-comments`.
-- `council` uses `sol-loop` for its Codex command.
 
 ## Install
 
@@ -39,12 +38,14 @@ git clone https://github.com/pokactx/tstack ~/projects/tstack
 cd ~/projects/tstack
 for s in skills/*/; do
   s=$(basename "$s")
-  [ "$s" = full-send ] || ln -s "$PWD/skills/$s" ~/.claude/skills/
+  case "$s" in full-send|sol-loop|council) continue ;; esac
+  ln -s "$PWD/skills/$s" ~/.claude/skills/
 done
 ```
 
-The links make `git pull` update the installed skills. `full-send` is left out
-because it merges without asking. To install it, link it the same way.
+The links make `git pull` update the installed skills. Three skills are left
+out: `full-send` merges without asking, and `sol-loop` and `council` need models
+from other providers. For reviews, use Claude Code's built-in `/code-review`.
 
 ## Update from upstream
 
@@ -62,8 +63,6 @@ may target the original repository.
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `python3` for `babysit-pr`'s `pr-wait` script.
-- A logged-in [Codex CLI](https://github.com/openai/codex) for `sol-loop` and
-  `council`. T3 Code uses `delegate_task` instead.
 
 ## Make them yours
 
